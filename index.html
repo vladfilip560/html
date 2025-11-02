@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rick & Morty Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery (full, not slim, for AJAX) -->
+  <script type="text/javascript"
+    src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js">
+  </script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Interdimensional Explorer Registration</h1>
+  </header>
+
+  <!-- Registration Form -->
+  <div class="content">
+    <img src="images/rick.png" alt="rick Image" class="sideImg" id="leftImg"/>
+    <section id="registration" class="card">
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="e.g. Morty123" />
+        <small class="error" id="err-username"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" />
+        <small class="error" id="err-email"></small>
+      </div>
+
+      <div class="field">
+        <label for="originType">Origin Type</label>
+        <!-- “Custom design” select: styled in CSS; options loaded dynamically from /location -->
+        <select id="originType" name="originType">
+          <option value="" disabled selected>Select a type...</option>
+          <!-- options injected by JS from API unique 'type' values -->
+        </select>
+        <small class="error" id="err-origin"></small>
+      </div>
+
+      <button type="submit" id="submitBtn">Register</button>
+      </form>
+      <p class="hint">
+        • Username: ≥ 3 chars and include at least one digit • Valid email • Pick exactly one Origin Type
+      </p>
+    </section>
+
+    <img src="images/morty.png" alt="Morty Image" class="sideImg" id="rightImg"/>
+  </div>
+
+  <!-- Portal (hidden until form success) -->
+  <section id="portalSection" class="wrap" hidden>
+    <div id="portalWrapper">
+      <div id="portal" title="Hover to enter the portal"></div>
+    </div>
+  </section>
+
+
+  </div>
+  
+
+  <!-- Characters (hidden until form success) -->
+  <section id="characters" class="wrap" hidden>
+    <h2 id="welcome">Welcome, Explorer!</h2>
+    <ul id="characterList" class="grid"></ul>
+  </section>
+
+  <!-- Enter Portal (random location) -->
+  <section id="randomLocation" class="wrap" hidden>
+    <h2>Enter Portal</h2>
+    <button id="randomBtn">Show Random Location</button>
+    <div id="locationCard" class="card small" aria-live="polite"></div>
+  </section>
+
+  <footer class="wrap muted">
+    <small>&copy; <span id="year"></span> Rick & Morty Explorer</small>
+  </footer>
+</body>
+</html>
